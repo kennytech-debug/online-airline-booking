@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login / Sign Up – SkyConnect</title>
+  <style>
+    *{
+      box-sizing: border-box;
+    }
+    body {
+      background-image: url(airlineimg3.jpg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+    }
+    body::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0,0,0,0.4);
+      z-index: 0;
+    }
+    @keyframes slideInFromLeft{
+     from{
+      transform: translateX(-100%);
+      opacity: 0;
+     }
+     to{
+      transform: translateX(0);
+      opacity: 1;
+     }
+    }
+    .logo-area{
+      /* text-align: center; */
+      /* padding: 20px 0; */
+      position: relative;
+      z-index: 1;
+    }
+    .logo-img{
+      width: 120px;
+      height: auto;
+      position: absolute;
+      bottom: 200px;
+      right: 300px;
+      animation: logoFadeIn 1.2s ease-out;
+    }
+  
+    @keyframes logoFadeIn{
+      0%{
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100%{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .auth-box {
+      position: relative;
+      z-index: 1;
+      /* background: white; */
+      background-color: rgba(123, 127, 143, 0.5);
+      padding: 2rem;
+      border: 1px solid #6a6d70;
+      border-radius: 16px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+      max-width: 360px;
+      width: 100%;
+      transition: all 0.3s ease;
+      animation: slideInFromLeft 0.8s ease-out 0.2s forwards;
+}
+  h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+  input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #c4c5d6;
+  font-size: 14px;
+}
+
+  input, button {
+    font-family: inherit;
+    position: relative;
+    z-index: 1;
+  }
+  .input-field{
+    padding: 10px;
+    box-sizing: border-box;
+    /* transition: 0.9s; */
+    outline: none;
+}
+  .input-field::placeholder{
+      /* transition: 1s; */
+      color: #666;
+  }
+  .input-field:focus{
+      border: 3px solid #e3e6f5;
+      outline: none;
+  }
+  .input-field:focus::placeholder{
+      font-size: 10px;
+      transform: translateY(-8px);
+      color: #898b9e;
+      transition: 0.5s ease;
+  }
+  button {
+  width: 100%;
+  padding: 12px;
+  background: #589df7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+button:hover {
+  background: #0056b3;
+  color: rgb(185, 185, 185);
+}
+
+.toggle {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 14px;
+}
+
+.toggle a {
+  color: #1c89ff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+.fade-animate{
+  animation: slideFromBottom 0.8s ease-out forwards;
+}
+ @keyframes slideInFromButtom{
+     from{
+      transform: translateY(100%);
+      opacity: 0;
+     }
+     to{
+      transform: translateY(0);
+      opacity: 1;
+     }
+    }
+  .animate-bottom{
+    animation: slideInFromBottom 0.6s ease-out;
+  }
+  </style>
+</head>
+<body>
+  <header class="logo-area">
+    <img src="mylogo1.png" alt="SkyConnect Logo" class="logo-img"/>
+       <!-- <p class="tagline">Book flights the easy way</p> -->
+  </header>
+  <div class="auth-box">
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" class="input-field" placeholder="Email" required />
+      <input type="password" id="loginPassword" class="input-field" placeholder="Password" required />
+      <button onclick="login()">Login</button>
+      <div class="toggle">
+        Don’t have an account? <a onclick="showSignup()">Sign Up</a>
+      </div>
+    </div>
+    <!-- SIGN-UP FORM -->
+  <div id="signupForm" class="hidden">
+    <h2>Create Account</h2>
+    <input type="text" id="firstName" class="input-field" placeholder="First Name" required />
+    <input type="text" id="lastName" class="input-field" placeholder="Last Name" required />
+    <input type="email" id="signupEmail" class="input-field" placeholder="Email" required />
+    <input type="tel" id="phone" class="input-field" placeholder="Phone Number" required />
+    <input type="password" id="signupPassword" class="input-field" placeholder="Password" required />
+    <button onclick="register()">Sign Up</button>
+    <div class="toggle">
+      Already have an account? <a onclick="showLogin()">Login</a>
+    </div>
+  </div>
+
+  </div>  
+  <script>
+    function showSignup() {
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+
+      loginForm.classList.add("hidden");
+      signupForm.classList.remove("hidden");
+
+      signupForm.classList.remove("animate-bottom");
+      void signupForm.offsetWidth;
+      signupForm.classList.add("animate-bottom");
+    }
+    
+    function showLogin() {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+    }
+
+  function register() {
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+
+      if (!firstName || !lastName || !email || !phone || !password) {
+        alert("\u26a0\ufe0f Please fill in all fields.");
+        return;
+      }
+
+      const user = {
+        name: `${firstName} ${lastName}`,
+        email: email,
+        phone: phone,
+        password: password
+      };
+
+      localStorage.setItem("userData", JSON.stringify(user));
+      localStorage.setItem("userName", user.name);
+      localStorage.setItem("userEmail", user.email);
+
+      alert("\u2705 Account created successfully!");
+      window.location.href = "booking.html";
+    }
+
+    function login() {
+      const email = document.getElementById("oginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value.trim();
+
+      const savedUser = JSON.parse(localStorage.getItem("userData"));
+
+      if (!savedUser) {
+        alert("\u274c No account found. Please sign up first.");
+        return;
+      }
+
+      if (savedUser.email === email && savedUser.password === password) {
+        localStorage.setItem("userName", savedUser.name);
+        localStorage.setItem("userEmail", savedUser.email);
+        alert("\u2705 Login successful!");
+        window.location.href = "index.html";
+      } else {
+        alert("\u274c Incorrect email or password.");
+      }
+    }
+  </script>
+ </body>
+</html>
+

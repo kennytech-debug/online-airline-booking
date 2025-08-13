@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Booking System</title>
+    <link rel="stylesheet" href="style.css">
+    Sign-in redirect check
+    <script>
+        if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
+          window.location.href = "signin.html";
+        }
+      </script>
+</head>
+<body>
+    <header>
+        <h1>Welocme to Skyconnect</h1>
+        <p>Search and book your flight easily</p>
+    </header>
+        <!-- NAVBAR-->
+     <nav class="navbar">
+       <div class="nav-logo"><img src="mylogo.png" alt="Skyconnect Logo" class="logo-img"></div>
+        <div class= "nav-links">
+        <a href="#">Terms</a>
+        <a href="#">Support</a>
+        <a href="signin.html">Login</a>
+       </div>
+     </nav>
+        <!-- The carousel section below navbar in -->
+        <section class="hero-carousel">
+            <div class="carousel-container" id="carousel">
+            <div class="carousel-dots" id="carouselDots">
+                <span class="dot active-dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <div class="slide active">
+                <img src="airlineimage001.jpg" alt="Flight 1">
+                <div class="caption">Direct Flights to London</div>
+            </div>
+            <div class="slide">
+                <img src="airlineimg2.jpeg" alt="Flight 2">
+                <div class="caption">We Look Forward to Welcoming You</div>
+            </div>
+            <div class="slide">
+                <img src="airlineimage02.jpg " alt="Flight 3">
+                <div class="caption">Book Seamlessly Anytime</div>
+            </div>
+            </div>
+        </section>
+  <!-- Booking Form Below Carousel -->
+        <section class="booking-section">
+            <form class="booking-form" onsubmit="handleBooking(event)">
+            <div class="row">
+                <input type="text" id="origin" placeholder="From (e.g. Lagos)" required>
+                <input type="text" id="destination" placeholder="To (e.g. Abuja)" required>
+            </div>
+            <div class="row">
+                <input type="date" id="travelDate" required>
+                <select id="adults">
+                <option value="1">1 Adult</option>
+                <option value="2">2 Adults</option>
+                <option value="3">3 Adults</option>
+                </select>
+            </div>
+            <div class="row">
+                <select id="children">
+                <option value="0">0 Children</option>
+                <option value="1">1 Child</option>
+                <option value="2">2 Children</option>
+                </select>
+                <select id="infants">
+                <option value="0">0 Infants</option>
+                <option value="1">1 Infant</option>
+                </select>
+            </div>
+            <button type="submit" class="search-btn">Search Flights</button>
+            </form>
+              <section id="results" class="flight-results"></section>
+        </section>
+        <!-- PROMO-CARD SECTION -->
+         <section class="promo-section">
+            <div class="promo-card left">
+                <h3>Student Discount</h3>
+                <p>Enjoy special rates on local and international flights just for students.</p>
+            </div>
+            <div class="promo-card bottom">
+                <h3>Early Bird Offers</h3>
+                <p>Book your ticket in advance and get unbeatable early-bird deals.</p>
+            </div>
+            <div class="promo-card bottom">
+                <h3>Business Class Perks</h3>
+                <p>Upgrade your experience with extra comfort, lounge access & priority boarding.</p>
+            </div>
+            <div class="promo-card left">
+                <h3>Pay Small Small</h3>
+                <p>Flexible Installment plans available for select routes and classes.</p>
+            </div>
+         </section>
+   <script>
+    // Show user's name
+    document.getElementById("userNmaeDisplay").textContent = localStorage.getItem("userNmae") || "Guest";
+    // Logout function
+    function logout(){
+        localStorage.clear();
+        window.location.href="./siginin.html";
+    }
+   </script> -->
+   <script src="script.js"></script>
+</body>
+</html>
