@@ -212,7 +212,7 @@ button:hover {
       document.getElementById("loginForm").classList.remove("hidden");
     }
 
-  function register() {
+    function register() {
       const firstName = document.getElementById("firstName").value.trim();
       const lastName = document.getElementById("lastName").value.trim();
       const email = document.getElementById("signupEmail").value.trim().toLowerCase();
@@ -220,7 +220,21 @@ button:hover {
       const password = document.getElementById("signupPassword").value.trim();
 
       if (!firstName || !lastName || !email || !phone || !password) {
-        alert("\u26a0\ufe0f Please fill in all fields.");
+        alert("⚠️ Please fill in all fields.");
+        return;
+      }
+
+      if (!email.includes("@gmail.com")) {
+        alert("❌ Please enter a valid Gmail address (must include '@gmail.com').");
+        return;
+      }
+
+      const hasLowercase = /[a-z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSpecialChar = /[!@#$%^&*(),.?\":{}|<>]/.test(password);
+
+      if (!hasLowercase || !hasNumber || !hasSpecialChar) {
+        alert("❌ Password must include lowercase letters, numbers, and special characters.");
         return;
       }
 
@@ -231,32 +245,42 @@ button:hover {
         password: password
       };
 
-      localStorage.setItem("userData", JSON.stringify(user));
-      localStorage.setItem("userName", user.name);
-      localStorage.setItem("userEmail", user.email);
+        localStorage.setItem("userData", JSON.stringify(user));
+        localStorage.setItem("userName", user.name);
+        localStorage.setItem("userEmail", user.email);
 
-      alert("\u2705 Account created successfully!");
-      window.location.href = "booking.html";
-    }
+        alert("✅ Account created successfully!");
+        window.location.href = "booking.html";
+      }
 
     function login() {
-      const email = document.getElementById("oginEmail").value.trim().toLowerCase();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value.trim();
+
+      if (!email || !password) {
+        alert("⚠️ Please enter both email and password.");
+        return;
+      }
+
+      if (!email.includes("@gmail.com")) {
+        alert("❌ Please enter a valid Gmail address.");
+        return;
+      }
 
       const savedUser = JSON.parse(localStorage.getItem("userData"));
 
       if (!savedUser) {
-        alert("\u274c No account found. Please sign up first.");
+        alert("❌ No account found. Please sign up first.");
         return;
       }
 
       if (savedUser.email === email && savedUser.password === password) {
         localStorage.setItem("userName", savedUser.name);
         localStorage.setItem("userEmail", savedUser.email);
-        alert("\u2705 Login successful!");
-        window.location.href = "index.html";
+        alert("✅ Login successful!");
+        window.location.href = "booking.html";
       } else {
-        alert("\u274c Incorrect email or password.");
+        alert("❌ Incorrect email or password.");
       }
     }
   </script>
