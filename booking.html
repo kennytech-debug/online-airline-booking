@@ -10,7 +10,6 @@
       background: url(seatselectionimg3.jpeg);
       background-size: cover;
       background-repeat: no-repeat;
-      /* height: 100vh; */
       margin: 0;
       padding: 0;
     }
@@ -131,7 +130,6 @@
     border-radius: 4px;
     }
   </style>
-      <!-- Sign-in redirect check -->
       <script>
         if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
           window.location.href = "signin.html";
@@ -150,7 +148,6 @@
   </div>
 
   <script>
-    // Function to show a smooth message at top
     function showSeatMessage(message) {
       const msgBox = document.getElementById("seatMessage");
       msgBox.textContent = message;
@@ -188,7 +185,6 @@
       seatsGrid.appendChild(seat);
     }
   
-    // ✅ Confirm button logic
     document.getElementById("confirmBtn").addEventListener("click", function () {
       if (!selectedSeat) {
         showSeatMessage("⚠️ Please select a seat before confirming.");
@@ -197,8 +193,7 @@
   
       const seatNumber = selectedSeat.textContent;
       localStorage.setItem("bookedSeat", seatNumber);
-  
-      // Animate booked seat
+
       selectedSeat.classList.remove("selected");
       selectedSeat.classList.add("occupied", "booked-transition");
   
@@ -206,7 +201,6 @@
   
       selectedSeat = null;
   
-      // Redirect after short delay
       setTimeout(() => {
         window.location.href = "ticket.html";
       }, 1500);

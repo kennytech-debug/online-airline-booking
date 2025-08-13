@@ -64,7 +64,6 @@
       background: #0056b3;
     }
   </style>
-      <!-- Sign-in redirect check -->
       <script>
         if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
           window.location.href = "signin.html";
@@ -84,7 +83,6 @@
     <a href="index.html" class="btn">Back to Home</a>
   </div>
 
-  <!-- ✅ Script at the bottom  -->
   <script>
     document.getElementById("origin").textContent = localStorage.getItem("flightOrigin") || "Lagos";
     document.getElementById("destination").textContent = localStorage.getItem("flightDestination") ||"Abuja";

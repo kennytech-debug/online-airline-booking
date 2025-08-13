@@ -85,7 +85,7 @@ const flights = [
   function bookFlight(id) {
     alert("Proceeding to book flight ID: " + id);
   }
-  //  🔐 Block access to seat booking or ticket pages if not logged in
+  // Block access to seat booking or ticket pages if not logged in
    const protectedPages = ["booking.html", "ticket.html"];
    const currentPage = window.location.pathname.split("/").pop();
  
