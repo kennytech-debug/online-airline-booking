@@ -147,4 +147,21 @@ const flights = [
        window.location.href = "signin.html";
      }
    }
-  
+
+  document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".destination-card .btn").forEach(button => {
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const origin = this.getAttribute("data-origin");
+      const destination = this.getAttribute("data-destination");
+
+      document.getElementById("origin").value = origin;
+      document.getElementById("destination").value = destination;
+
+      document.getElementById("bookingForm").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  });
+});

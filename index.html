@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airline Booking System</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Fonts/css/all.css">
     <script>
         if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
           window.location.href = "signin.html";
@@ -13,19 +14,26 @@
 </head>
 <body>
     <header>
-        <h1>Welocme to Skyconnect</h1>
-        <p>Search and book your flight easily</p>
+        <h1>
+            <i class="fas fa-plane-departure"></i>
+            Welcome to <span style="color:#007bff;">SkyConnect</span>
+            <i class="fas fa-wifi" style="color:#007bff; margin-left:10px;"></i>
+            </h1>
     </header>
         <!-- NAVBAR-->
-     <nav class="navbar">
-       <div class="nav-logo"><img src="mylogo.png" alt="Skyconnect Logo" class="logo-img"></div>
-        <div class= "nav-links">
-        <a href="#">Terms</a>
-        <a href="#">Support</a>
-        <a href="signin.html">Login</a>
-       </div>
-     </nav>
-        <!-- The carousel section below navbar in -->
+        <nav class="navbar">
+            <div class="nav-logo"><img src="mylogo.png" alt="Skyconnect Logo" class="logo-img"></div>
+                <div class="nav-user">
+                    Welcome, <span id="userNameDisplay">Guest</span> 
+                    <button onclick="logout()" class="logout-btn">Logout</button>
+                </div>
+        <div class="nav-links">
+            <a href="terms.html">Terms</a>
+            <a href="support.html">Support</a>
+            <a href="signin.html">Login</a>
+        </div>
+        </nav>
+        <!-- The carousel Section-->
         <section class="hero-carousel">
             <div class="carousel-container" id="carousel">
             <div class="carousel-dots" id="carouselDots">
@@ -47,9 +55,9 @@
             </div>
             </div>
         </section>
-  <!-- Booking Form Below Carousel -->
+  <!-- Booking Form Section -->
         <section class="booking-section">
-            <form class="booking-form" onsubmit="handleBooking(event)">
+            <form id="bookingForm" class="booking-form" onsubmit="handleBooking(event)">
             <div class="row">
                 <input type="text" id="origin" placeholder="From (e.g. Lagos)" required>
                 <input type="text" id="destination" placeholder="To (e.g. Abuja)" required>
@@ -77,8 +85,64 @@
             </form>
               <section id="results" class="flight-results"></section>
         </section>
+
+        <!--Destinations Section -->
+        <section class="destinations">
+            <h2>Featured Destinations</h2>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <img src="lagos-london.jpg" alt="Lagos to London">
+                <h3>Lagos → London</h3>
+                <p>From ₦350,000</p>
+                <a href="#bookingForm" class="btn" data-origin="Lagos" data-destination="London">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="abuja-dubai.jpg" alt="Abuja to Dubai">
+                <h3>Abuja → Dubai</h3>
+                <p>From ₦280,000</p>
+                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Dubai">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="travelimg5.jpeg" alt="Port Harcourt to Johannesburg">
+                <h3>Lagos → Abuja</h3>
+                <p>From $450</p>
+                <a href="#bookingForm" class="btn" data-origin="Port Harcourt" data-destination="Johannesburg">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="travelimg4.jpeg" alt="Kano to Istanbul">
+                <h3>Kano → Istanbul</h3>
+                <p>From $500</p>
+                <a href="#bookingForm" class="btn" data-origin="Kano" data-destination="Istanbul">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="enugu-newyork.jpg" alt="Enugu to New York">
+                <h3>Enugu → New York</h3>
+                <p>From $550</p>
+                <a href="#bookingForm" class="btn" data-origin="Enugu" data-destination="New York">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="abuja-paris.jpg" alt="Abuja to Paris">
+                <h3>Abuja → Paris</h3>
+                <p>From $500</p>
+                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Paris">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="airlineimagee.jpg" alt="Lagos to Accra">
+                <h3>Lagos → Accra</h3>
+                <p>From $350</p>
+                <a href="#bookingForm" class="btn" data-origin="Lagos" data-destination="Accra">Book Now</a>
+            </div>
+            <div class="destination-card">
+                <img src="airlineimage000.jpg" alt="Abuja to Nairobi">
+                <h3>Abuja → Nairobi</h3>
+                <p>From $450</p>
+                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Nairobi">Book Now</a>
+            </div>
+        </div>
+        </section>
+
         <!-- PROMO-CARD SECTION -->
-         <section class="promo-section">
+        <section class="promo-section">
             <div class="promo-card left">
                 <h3>Student Discount</h3>
                 <p>Enjoy special rates on local and international flights just for students.</p>
@@ -96,13 +160,53 @@
                 <p>Flexible Installment plans available for select routes and classes.</p>
             </div>
          </section>
+         <!-- Footer Section -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-about">
+                    <h3>Skyconnect Airlines</h3>
+                    <p>Connecting you to destinations worldwide with comfort and ease.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Flights</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                </div>
+
+                <div class="footer-support">
+                    <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+                </div>
+
+                <div class="footer-social">
+                <h4>Follow Us</h4>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Skyconnect Airlines. All rights reserved.</p>
+            </div>
+        </footer>
+
    <script>
-    document.getElementById("userNmaeDisplay").textContent = localStorage.getItem("userNmae") || "Guest";
+    document.getElementById("userNameDisplay").textContent = localStorage.getItem("userName") || "Guest";
     function logout(){
         localStorage.clear();
-        window.location.href="./siginin.html";
+        window.location.href = "signin.html";
     }
-   </script> -->
+   </script>
    <script src="script.js"></script>
 </body>
 </html>
