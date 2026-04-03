@@ -3,37 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airline Booking System</title>
+    <title> Skyconnect Airline</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="Fonts/css/all.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Poiret+One&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
     <script>
         if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
           window.location.href = "signin.html";
         }
       </script>
+      <style>
+            html {
+            scroll-behavior: smooth;
+            }
+  </style>
 </head>
 <body>
     <header>
-        <h1>
+        <h1 id="home">
             <i class="fas fa-plane-departure"></i>
             Welcome to <span style="color:#007bff;">SkyConnect</span>
-            <i class="fas fa-wifi" style="color:#007bff; margin-left:10px;"></i>
-            </h1>
+        </h1>
     </header>
         <!-- NAVBAR-->
         <nav class="navbar">
-            <div class="nav-logo"><img src="mylogo.png" alt="Skyconnect Logo" class="logo-img"></div>
-                <div class="nav-user">
-                    Welcome, <span id="userNameDisplay">Guest</span> 
-                    <button onclick="logout()" class="logout-btn">Logout</button>
-                </div>
-        <div class="nav-links">
-            <a href="terms.html">Terms</a>
-            <a href="support.html">Support</a>
-            <a href="signin.html">Login</a>
-        </div>
+          <div class="nav-left">
+            <div class="nav-logo">
+                <img src="mylogo.png" alt="Skyconnect Logo" class="logo-img">
+            </div>
+            <div class="nav-user">
+                Welcome, <span id="userNameDisplay">Guest</span>
+            </div>  
+        <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+         </div>
+        <div class="nav-right">
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#flights">Flights</a>
+                <a href="#contact">Contact</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <button onclick="logout()" class="logout-btn">Logout</button>
+           </div>
+
         </nav>
-        <!-- The carousel Section-->
+
+        <!-- The Carousel Section-->
         <section class="hero-carousel">
             <div class="carousel-container" id="carousel">
             <div class="carousel-dots" id="carouselDots">
@@ -42,7 +66,7 @@
                 <span class="dot"></span>
             </div>
             <div class="slide active">
-                <img src="airlineimage001.jpg" alt="Flight 1">
+                <img src="carouselimg8.jpeg" alt="Flight 1">
                 <div class="caption">Direct Flights to London</div>
             </div>
             <div class="slide">
@@ -50,14 +74,14 @@
                 <div class="caption">We Look Forward to Welcoming You</div>
             </div>
             <div class="slide">
-                <img src="airlineimage02.jpg " alt="Flight 3">
+                <img src="carouselimg9.png" alt="Flight 3">
                 <div class="caption">Book Seamlessly Anytime</div>
             </div>
             </div>
         </section>
   <!-- Booking Form Section -->
-        <section class="booking-section">
-            <form id="bookingForm" class="booking-form" onsubmit="handleBooking(event)">
+        <section id="flights" class="booking-section">
+            <form id="bookingForm" class="booking-form" onsubmit="return handleBooking(event)">
             <div class="row">
                 <input type="text" id="origin" placeholder="From (e.g. Lagos)" required>
                 <input type="text" id="destination" placeholder="To (e.g. Abuja)" required>
@@ -85,6 +109,37 @@
             </form>
               <section id="results" class="flight-results"></section>
         </section>
+        <!-- ABOUT US SECTION -->
+        <section id="about" class="about-section">
+        <h2>About Us</h2>
+        <p>
+            At <strong>Skyconnect Airlines</strong>, we are committed to connecting people, cities, 
+            and cultures worldwide. With a strong presence across Africa, Europe, and North America, 
+            we pride ourselves on offering safe, reliable, and affordable flights.
+        </p>
+        <p>
+            Our mission is simple: <em>to make air travel seamless and enjoyable for every passenger</em>. 
+            From economy to business class, we guarantee top-notch service, modern aircraft, 
+            and a smooth booking experience.
+        </p>
+        <div class="about-highlights">
+            <div class="highlight">
+                <i class="fas fa-plane"></i>
+                <h3>50+ Destinations</h3>
+                <p>Across Africa, Europe, and the Americas.</p>
+            </div>
+            <div class="highlight">
+                <i class="fas fa-users"></i>
+                <h3>1M+ Passengers</h3>
+                <p>Trusted by travelers worldwide every year.</p>
+            </div>
+            <div class="highlight">
+                <i class="fas fa-award"></i>
+                <h3>Award-Winning</h3>
+                <p>Recognized for outstanding customer service.</p>
+            </div>
+        </div>
+        </section>
 
         <!--Destinations Section -->
         <section class="destinations">
@@ -93,50 +148,90 @@
             <div class="destination-card">
                 <img src="lagos-london.jpg" alt="Lagos to London">
                 <h3>Lagos → London</h3>
-                <p>From ₦350,000</p>
-                <a href="#bookingForm" class="btn" data-origin="Lagos" data-destination="London">Book Now</a>
+                <p>From $500</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Lagos" 
+                    data-destination="London" 
+                    data-price="$500">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
                 <img src="abuja-dubai.jpg" alt="Abuja to Dubai">
                 <h3>Abuja → Dubai</h3>
-                <p>From ₦280,000</p>
-                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Dubai">Book Now</a>
+                <p>From $430</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Abuja" 
+                    data-destination="Dubai" 
+                    data-price="$430">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
-                <img src="travelimg5.jpeg" alt="Port Harcourt to Johannesburg">
+                <img src="carouselimg4.jpeg" alt="Lagos to Abuja">
                 <h3>Lagos → Abuja</h3>
-                <p>From $450</p>
-                <a href="#bookingForm" class="btn" data-origin="Port Harcourt" data-destination="Johannesburg">Book Now</a>
+                <p>From $150</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Lagos" 
+                    data-destination="Abuja" 
+                    data-price="$150">
+               <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
-                <img src="travelimg4.jpeg" alt="Kano to Istanbul">
-                <h3>Kano → Istanbul</h3>
-                <p>From $500</p>
-                <a href="#bookingForm" class="btn" data-origin="Kano" data-destination="Istanbul">Book Now</a>
+                <img src="travelimg4.jpeg" alt="Kano to Lagos">
+                <h3>Kano → Lagos</h3>
+                <p>From $90</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Kano" 
+                    data-destination="Lagos" 
+                    data-price="$90">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
                 <img src="enugu-newyork.jpg" alt="Enugu to New York">
                 <h3>Enugu → New York</h3>
-                <p>From $550</p>
-                <a href="#bookingForm" class="btn" data-origin="Enugu" data-destination="New York">Book Now</a>
+                <p>From $1,200</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Enugu" 
+                    data-destination="New York" 
+                    data-price="$1,200">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
                 <img src="abuja-paris.jpg" alt="Abuja to Paris">
                 <h3>Abuja → Paris</h3>
-                <p>From $500</p>
-                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Paris">Book Now</a>
+                <p>From $510</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Abuja" 
+                    data-destination="Paris" 
+                    data-price="$510">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
                 <img src="airlineimagee.jpg" alt="Lagos to Accra">
                 <h3>Lagos → Accra</h3>
-                <p>From $350</p>
-                <a href="#bookingForm" class="btn" data-origin="Lagos" data-destination="Accra">Book Now</a>
+                <p>From $200</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Lagos" 
+                    data-destination="Accra" 
+                    data-price="$200">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
             <div class="destination-card">
-                <img src="airlineimage000.jpg" alt="Abuja to Nairobi">
-                <h3>Abuja → Nairobi</h3>
-                <p>From $450</p>
-                <a href="#bookingForm" class="btn" data-origin="Abuja" data-destination="Nairobi">Book Now</a>
+                <img src="carouselimg6.jpeg" alt="Lagos to Dubai">
+                <h3>Lagos → Dubai</h3>
+                <p>From $460</p>
+              <button class="btn add-to-cart" 
+                    data-origin="Lagos" 
+                    data-destination="Dubai" 
+                    data-price="$460">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
             </div>
         </div>
         </section>
@@ -144,22 +239,55 @@
         <!-- PROMO-CARD SECTION -->
         <section class="promo-section">
             <div class="promo-card left">
+                <i class="fas fa-user-graduate promo-icon"></i>
                 <h3>Student Discount</h3>
                 <p>Enjoy special rates on local and international flights just for students.</p>
+               <a href="promotions.html#student" class="promo-link">Learn More</a>
             </div>
             <div class="promo-card bottom">
+                <i class="fas fa-clock promo-icon"></i>
                 <h3>Early Bird Offers</h3>
                 <p>Book your ticket in advance and get unbeatable early-bird deals.</p>
+                <a href="promotions.html#student" class="promo-link">Learn More</a>
             </div>
             <div class="promo-card bottom">
+                <i class="fas fa-briefcase promo-icon"></i>
                 <h3>Business Class Perks</h3>
                 <p>Upgrade your experience with extra comfort, lounge access & priority boarding.</p>
+                <a href="promotions.html#student" class="promo-link">Learn More</a>
             </div>
             <div class="promo-card left">
+                <i class="fas fa-credit-card promo-icon"></i>
                 <h3>Pay Small Small</h3>
                 <p>Flexible Installment plans available for select routes and classes.</p>
+                <a href="promotions.html#student" class="promo-link">Learn More</a>
             </div>
          </section>
+         <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you. Reach out for inquiries, bookings, or support.</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Head Office</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 23 Aviation Road, Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 802 390 4629</p>
+                <p><i class="fas fa-envelope"></i> support@skyconnect.com</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+        </section>
          <!-- Footer Section -->
         <footer>
             <div class="footer-container">
@@ -171,28 +299,27 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Flights</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#flights">Flights</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
                 </div>
 
                 <div class="footer-support">
-                    <h4>Support</h4>
+                <h4>Support</h4>
                 <ul>
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="support.html">Help Center & Support</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
                 </ul>
                 </div>
-
                 <div class="footer-social">
                 <h4>Follow Us</h4>
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -204,7 +331,7 @@
     document.getElementById("userNameDisplay").textContent = localStorage.getItem("userName") || "Guest";
     function logout(){
         localStorage.clear();
-        window.location.href = "signin.html";
+        window.location.href = "landingpage.html";
     }
    </script>
    <script src="script.js"></script>

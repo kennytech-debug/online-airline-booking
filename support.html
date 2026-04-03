@@ -6,6 +6,10 @@
   <title>Support | SkyConnect Airlines</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="Fonts/css/all.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Poiret+One&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
 </head>
 <body>
   <header class="support-terms-header">
@@ -14,15 +18,27 @@
       SkyConnect Airlines - Support
     </h1>
   </header>
-
   <nav class="navbar">
-    <div class="nav-logo"><img src="mylogo.png" alt="Skyconnect Logo" class="logo-img"></div>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html" class="active">Support</a>
-    </div>
-  </nav>
+          <div class="nav-left">
+            <div class="nav-logo">
+                <img src="mylogo.png" alt="Skyconnect Logo" class="logo-img">
+            </div> 
+        <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+         </div>
+        <div class="nav-right">
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="terms.html" class="active">Terms</a>
+          <a href="support.html">Support</a>
+        </div>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+    </nav>
 
   <main class="content">
     <h2>Help Center</h2>
@@ -31,14 +47,20 @@
     <h2>Contact Options</h2>
     <ul>
       <li>Email us: <a href="mailto:support@skyconnect.com">support@skyconnect.com</a></li>
-      <li>Call us: +234 800 123 4567</li>
+      <li>Call us: +234 802 390 4629</li>
       <li>Live chat available 24/7 on our app</li>
     </ul>
 
     <h2>FAQs</h2>
+    <p><strong>Q: How do I book a flight?</strong><br>
+       A: Use our booking form on the homepage to search and confirm flights.</p>
+
     <p><strong>Q: How can I change my booking?</strong><br>
        A: Visit the "Manage Booking" section or contact support for assistance.</p>
 
+    <p><strong>Q: What payment methods are accepted?</strong><br>
+       A: FlexiPay, PayPal, and major credit cards.</p>
+       
     <p><strong>Q: Can I request a refund?</strong><br>
        A: Refunds depend on your ticket type. See <a href="terms.html">Terms & Conditions</a> for details.</p>
 
@@ -58,7 +80,7 @@
         <ul>
           <li><a href="support.html">Help Center</a></li>
           <li><a href="terms.html">Terms & Conditions</a></li>
-          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
         <p>Email: <a href="mailto:support@skyconnect.com">support@skyconnect.com</a></p>
       </div>
@@ -67,5 +89,32 @@
       <p>© 2025 SkyConnect Airlines. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const logoutBtn = document.querySelector(".logout-btn");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      hamburger.classList.toggle("open");
+
+      if (navLinks.classList.contains("active")) {
+        // It move logout button into navLinks temporarily
+        navLinks.appendChild(logoutBtn);
+        logoutBtn.style.display = "block";
+      } 
+      else {
+        // It move it back outside if menu is closed
+        document.querySelector(".nav-right").appendChild(logoutBtn);
+        logoutBtn.style.display = "none";
+      }
+    });
+
+    document.getElementById("userNameDisplay").textContent = localStorage.getItem("userName") || "Guest";
+      function logout(){
+          localStorage.clear();
+          window.location.href = "landingpage.html";
+      }
+  </script>
 </body>
 </html>

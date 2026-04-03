@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Your Cart | SkyConnect Airlines</title>
+  <link rel="stylesheet" href="Fonts/css/all.css">
+  <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cormorant", serif;
+      background: url('carouselimg7.jpeg') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+
+    .cart-container {
+      width: 90%;
+      max-width: 800px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 16px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table th, table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+    }
+
+    table th {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .cart-actions a, .cart-actions button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .continue-btn {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    .continue-btn:hover {
+      background: #2563eb;
+    }
+
+    .checkout-btn {
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+      color: #fff;
+    }
+
+    .checkout-btn:hover {
+      background: linear-gradient(90deg, #4338ca, #2563eb);
+    }
+
+    .empty {
+      text-align: center;
+      font-size: 16px;
+      margin: 20px 0;
+      color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h2><i class="fas fa-shopping-cart"></i> My Cart</h2>
+
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Flight</th>
+          <th>Date</th>
+          <th>Seat</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody id="cartBody">
+      </tbody>
+    </table>
+
+    <div class="empty" id="emptyMsg">Your cart is empty.</div>
+    <div class="total" id="cartTotal"></div>
+
+    <div class="cart-actions">
+      <a href="index.html" class="continue-btn"><i class="fas fa-arrow-left"></i> Continue Booking</a>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const cartBody = document.getElementById("cartBody");
+    const cartTotal = document.getElementById("cartTotal");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+      emptyMsg.style.display = "block";
+      document.querySelector("table").style.display = "none";
+      cartTotal.innerText = "";
+    } else {
+      emptyMsg.style.display = "none";
+      document.querySelector("table").style.display = "table";
+
+      let total = 0;
+      cart.forEach(item => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.origin} → ${item.destination}</td>
+          <td>${item.date}</td>
+          <td>${item.seat || "Not selected"}</td>
+          <td>$${item.price}</td>
+        `;
+        cartBody.appendChild(row);
+        total += Number(item.price);
+      });
+
+      cartTotal.innerText = "Total: $" + total.toFixed(2);
+    }
+
+    // Checkout button
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      window.location.href = "booking-details.html";
+    });
+  </script>
+</body>
+</html>

@@ -2,210 +2,238 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Seat Booking</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Seat Booking | SkyConnect Airlines</title>
+  <link rel="stylesheet" href="Fonts/css/all.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Poiret+One&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
   <style>
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: url(seatselectionimg3.jpeg);
-      background-size: cover;
-      background-repeat: no-repeat;
+      background: url("seatselectionimg3.jpeg") no-repeat center center/cover;
       margin: 0;
       padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Cormorant", serif;
     }
 
-    h1 {
-      text-align: center;
-      padding-top: 2rem;
-      color: #012525;
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; 
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+    
+    h1 { 
+      text-align: center; 
+      margin-bottom: 1rem; 
+      color: #fff; 
+      font-family: "Libertinus Sans", sans-serif; 
+    }
+
+    h1 i{ 
+      color: #202346; 
     }
 
     .seat-container {
-      max-width: 600px;
-      margin: 2rem auto;
+      max-width: 700px;
+      width: 90%;
       padding: 2rem;
-      background: #4B2D73;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      text-align: center;
     }
 
-    .seats {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-      gap: 10px;
-      justify-content: center;
+    .seats { display: grid; 
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px; 
+      margin: 1.5rem 0; 
     }
 
     .seat {
-      padding: 1rem 0;
-      background-color: #1B2A57;
-      color: rgb(223, 223, 223);
-      text-align: center;
-      border-radius: 6px;
+      background-color: #202346;
+      color: #fff;
+      padding: 0.8rem 0;
+      border-radius: 8px;
       cursor: pointer;
       transition: 0.3s;
-      user-select: none;
-    }
-
-    .seat:hover {
-      background-color: #2F3E66;
-    }
-    .seat-alert{
-      position: fixed;
-      top: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #5379b3;
-      color: rgb(238, 237, 237);
-      padding: 10px 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(97, 97, 97, 0.863);
       font-weight: bold;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease-in-out;
-      z-index: 999;
-    }
-    .seat-alert.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .seat.selected {
-      background-color: #f7bbf7;
-      color: #fff;
+      font-size: 21px;
     }
 
-    .seat.occupied {
-      background-color: #888;
-      color: white;
-      cursor: not-allowed;
+    .seat:nth-child(3n) { 
+      margin-right: 20px; 
     }
 
+    .seat:hover { 
+      transform: scale(1.1); 
+      background-color: #484988; 
+    }
+
+    .seat.selected { 
+      background-color: #7eacb8; 
+      color: #222; 
+    }
+
+    .seat.occupied { 
+      background-color: #999; 
+      cursor: not-allowed; 
+      position: relative; 
+    }
+
+    .seat.occupied::after {
+      content: "🔒"; 
+      position: absolute; 
+      top: 5px; 
+      right: 5px; 
+      font-size: 12px;
+    }
+    
     .confirm-btn {
       display: block;
       width: 100%;
-      margin-top: 2rem;
       padding: 1rem;
-      background-color: #5379b3;
-      color: white;
+      background: #083f75;
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      font-size: 1.1rem;
+      border-radius: 10px;
+      font-size: 1.2rem;
       cursor: pointer;
+      transition: 0.3s;
+      font-family: "Cormorant", serif;
     }
 
-    .confirm-btn:hover {
-      background-color: #00B5D8;
-      color: rgb(236, 236, 236);
+    .confirm-btn:hover { 
+      background: #118ab2; 
+    }
+    
+    .back-link { 
+      display: block; 
+      margin-top: 1rem; 
+      color: #7e86ad; 
+      text-decoration: none; 
     }
 
-    .back-link {
-      display: block;
-      text-align: center;
-      margin-top: 1.5rem;
-      text-decoration: none;
-      color: white;
+    .back-link:hover { 
+      text-decoration: underline; 
     }
 
-    .back-link:hover {
-      text-decoration: underline;
-      color: #00D4FF;
-    }
-    .booked-transition {
-    transition: all 0.5s ease-in-out;
-    transform: scale(1.1);
-    background-color: #888 !important;
-    position: relative;
+    .seat-alert {
+      position: fixed;
+      top: 20px; 
+      left: 50%;
+      transform: translateX(-50%);
+      background: #073b4c; 
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      opacity: 0; 
+      transition: opacity 0.4s ease;
     }
 
-    .booked-transition::after {
-    content: "✓ Booked";
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    font-size: 12px;
-    color: white;
-    background: #28a745;
-    padding: 2px 5px;
-    border-radius: 4px;
+    .seat-alert.show { 
+      opacity: 1; 
     }
+
   </style>
-      <script>
-        if (!localStorage.getItem("userName") || !localStorage.getItem("userEmail")) {
-          window.location.href = "signin.html";
-        }
-      </script>
 </head>
 <body>
-  <!-- Seat selection -->
-  <h1>Select Your Seat</h1>
   <div class="seat-container">
+    <h1><i class="fas fa-chair"></i> Select Your Seat</h1>
     <div class="seats" id="seatsGrid"></div>
     <button class="confirm-btn" id="confirmBtn">Confirm Booking</button>
     <a href="index.html" class="back-link">← Back to Search</a>
-    <!-- Notification area for messages -->
-    <div id="seatMessage" class="seat-alert">This seat is already booked!</div>
+    <div id="seatMessage" class="seat-alert"></div>
   </div>
 
-  <script>
-    function showSeatMessage(message) {
-      const msgBox = document.getElementById("seatMessage");
-      msgBox.textContent = message;
-      msgBox.classList.add("show");
-  
-      setTimeout(() => {
-        msgBox.classList.remove("show");
-      }, 3000); // message disappears after 3 seconds
-    }
-  
-    const totalSeats = 30;
-    const occupiedSeats = [4, 8, 12, 15, 19, 23]; // simulate already booked seats
-    let selectedSeat = null;
-  
-    const seatsGrid = document.getElementById("seatsGrid");
-  
-    for (let i = 1; i <= totalSeats; i++) {
-      const seat = document.createElement("div");
-      seat.classList.add("seat");
-      seat.textContent = `Seat ${i}`;
-  
-      if (occupiedSeats.includes(i)) {
-        seat.classList.add("occupied");
-        seat.addEventListener("click", () => {
-          showSeatMessage("🚫 This seat is already booked!");
-        });
-      } else {
-        seat.addEventListener("click", () => {
-          if (selectedSeat) selectedSeat.classList.remove("selected");
-          selectedSeat = seat;
-          seat.classList.add("selected");
-        });
-      }
-  
-      seatsGrid.appendChild(seat);
-    }
-  
-    document.getElementById("confirmBtn").addEventListener("click", function () {
-      if (!selectedSeat) {
-        showSeatMessage("⚠️ Please select a seat before confirming.");
-        return;
-      }
-  
-      const seatNumber = selectedSeat.textContent;
-      localStorage.setItem("bookedSeat", seatNumber);
+<script>
+  function showSeatMessage(message, iconClass = "fas fa-info-circle") {
+    const msgBox = document.getElementById("seatMessage");
+    msgBox.innerHTML = `<i class="${iconClass}"></i> ${message}`;
+    msgBox.classList.add("show");
+    setTimeout(() => { msgBox.classList.remove("show"); }, 3000);
+  }
 
-      selectedSeat.classList.remove("selected");
-      selectedSeat.classList.add("occupied", "booked-transition");
+  const totalSeats = 42;
+  const occupiedSeats = [3, 5, 12, 18, 22, 30, 36];
+  let selectedSeat = null;
+
+  const seatsGrid = document.getElementById("seatsGrid");
+
+  // It Generates seats
+  for (let i = 1; i <= totalSeats; i++) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.textContent = i;
+
+    if (occupiedSeats.includes(i)) {
+      seat.classList.add("occupied");
+      seat.addEventListener("click", () => {
+        showSeatMessage("Seat " + i + " is already booked!", "fas fa-ban");
+      });
+    } else {
+      seat.addEventListener("click", () => {
+        if (selectedSeat) selectedSeat.classList.remove("selected");
+        selectedSeat = seat;
+        seat.classList.add("selected");
+      });
+    }
+
+    seatsGrid.appendChild(seat);
+  }
+
+  // It Confirms button 
+  document.getElementById("confirmBtn").addEventListener("click", function () {
+    if (!selectedSeat) {
+      showSeatMessage("Please select a seat before confirming.", "fas fa-exclamation-triangle");
+      return;
+    }
+
+    const seatNumber = selectedSeat.textContent;
+    localStorage.setItem("bookedSeat", seatNumber);
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (cart.length === 0) {
+      showSeatMessage("No flight in cart to attach seat to!", "fas fa-exclamation-triangle");
+      return;
+    }
+
+    // It Get latest booking info
+    const booking = JSON.parse(localStorage.getItem("booking")) || {};
+
+    // It Update the last flight in cart instead of adding a new one
+    let lastItem = cart[cart.length - 1];
+
+    lastItem.seat = seatNumber;
+    lastItem.adults = booking.adults || lastItem.adults || 1;
+    lastItem.children = booking.children || lastItem.children || 0;
+    lastItem.infants = booking.infants || lastItem.infants || 0;
+    lastItem.date = booking.date || lastItem.date;
+    lastItem.price = booking.price || lastItem.price; // keep correct price
+
+    // It Saves updates back
+    cart[cart.length - 1] = lastItem;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("booking", JSON.stringify(lastItem));
+
+    showSeatMessage("Seat " + seatNumber + " confirmed for your flight!", "fas fa-check-circle");
+
+    // It Redirects to cart page
+    setTimeout(() => {
+      window.location.href = "cart.html";
+    }, 1500);
+  });
   
-      showSeatMessage("✅" + seatNumber + "successfully booked!");
-  
-      selectedSeat = null;
-  
-      setTimeout(() => {
-        window.location.href = "ticket.html";
-      }, 1500);
-    });
-  </script>
-  
+</script>
 </body>
 </html>

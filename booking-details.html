@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Details | SkyConnect Airlines</title>
+  <link rel="stylesheet" href="Fonts/css/all.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Poiret+One&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Radio Canada Big", sans-serif;
+      background: url("detailsimg.jpg") no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      width: 360px;
+      color: #fff;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0; 
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      color: #ffd166;
+    }
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      margin: 12px 0;
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .price {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin: 1.5rem 0;
+      color: #06d6a0;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background: #06d6a0;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #118ab2;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #ffd166;
+      text-decoration: none;
+    }
+    .back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><i class="fas fa-ticket-alt"></i> Booking Details</h1>
+    <div id="bookingSummary"></div>
+    <div class="price">$<span id="price"></span></div>
+    <button class="btn" onclick="proceedToPayment()">Proceed to Payment</button>
+    <a href="index.html" class="back">← Back to Homepage</a>
+  </div>
+
+  <script>
+    // get the last added cart item
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const bookingData = cart.length > 0 ? cart[cart.length - 1] : {};
+
+    const {
+      origin = "Not selected",
+      destination = "Not selected",
+      date = "Not selected",
+      adults = 0,
+      children = 0,
+      infants = 0,
+      seat = "Not selected",
+      price = 0
+    } = bookingData;
+
+    document.getElementById("bookingSummary").innerHTML = `
+      <div class="detail">
+        <span>From:</span> ${origin}
+      </div>
+      <div class="detail">
+        <span>To:</span> ${destination}
+      </div>
+      <div class="detail">
+        <span>Date:</span> ${date}
+      </div>
+      <div class="detail">
+        <span>Adults:</span> ${adults}</div>
+      <div class="detail">
+        <span>Children:</span> ${children}
+      </div>
+      <div class="detail">
+        <span>Infants:</span> ${infants}
+      </div>
+      <div class="detail">
+        <span>Seat Number:</span> ${seat}
+      </div>
+    `;
+    
+    document.getElementById("price").textContent = price.toLocaleString();
+
+    function proceedToPayment() {
+      localStorage.setItem("paymentBooking", JSON.stringify(bookingData));
+      window.location.href = "payment.html";
+    }
+  </script>
+</body>
+</html>

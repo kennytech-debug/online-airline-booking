@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyConnect Promotions</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="Fonts/css/all.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Dancing+Script:wght@400..700&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&family=Poiret+One&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="skyconnect.png" sizes="64x64">
+</head>
+<body>
+  <!-- Promo Header -->
+  <header class="promo-header">
+    <h1><i class="fas fa-tags"></i> Current Promotions</h1>
+    <p>Grab exclusive deals and discounts for your next flight with SkyConnect.</p>
+  </header>
+  <nav class="navbar">
+          <div class="nav-left">
+            <div class="nav-logo">
+                <img src="mylogo.png" alt="Skyconnect Logo" class="logo-img">
+            </div> 
+        <!-- Hamburger -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+         </div>
+        <div class="nav-right">
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="terms.html" class="active">Terms</a>
+          <a href="support.html">Support</a>
+        </div>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+    </nav>
+  <!-- Promo Details -->
+  <section class="promo-details">
+    <div class="promo-detail-card" id="student">
+      <i class="fas fa-user-graduate promo-icon"></i>
+      <h2>Student Discount</h2>
+      <p>Students enjoy up to <strong>25% off</strong> on selected international and local routes.</p>
+    </div>
+
+    <div class="promo-detail-card" id="early-bird">
+      <i class="fas fa-clock promo-icon"></i>
+      <h2>Early Bird Offers</h2>
+      <p>Book your tickets at least 60 days in advance and save <strong>up to 30%</strong>.</p>
+    </div>
+
+    <div class="promo-detail-card" id="business">
+      <i class="fas fa-briefcase promo-icon"></i>
+      <h2>Business Class Perks</h2>
+      <p>Enjoy free lounge access, priority boarding, and extra baggage allowance with every Business Class ticket.</p>
+    </div>
+
+    <div class="promo-detail-card" id="installment">
+      <i class="fas fa-credit-card promo-icon"></i>
+      <h2>Pay Small Small</h2>
+      <p>Book your dream flight now and spread the payment across 3-6 months with zero interest.</p>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Skyconnect Airlines</h3>
+        <p>Connecting you to destinations worldwide with comfort and ease.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Flights</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+       <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Skyconnect Airlines. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const logoutBtn = document.querySelector(".logout-btn");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      hamburger.classList.toggle("open");
+
+      if (navLinks.classList.contains("active")) {
+        navLinks.appendChild(logoutBtn);
+        logoutBtn.style.display = "block";
+      } 
+      else {
+        document.querySelector(".nav-right").appendChild(logoutBtn);
+        logoutBtn.style.display = "none";
+      }
+    });
+
+    document.getElementById("userNameDisplay").textContent = localStorage.getItem("userName") || "Guest";
+      function logout(){
+          localStorage.clear();
+          window.location.href = "landingpage.html";
+      }
+  </script>
+</body>
+</html>
